@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
-const db = require("../config/db");
+const mongoose = require("mongoose");
+const User = require("../models/User");
 
 // Reads the token from the cookie or from "Authorization: Bearer <token>"
 function getToken(req) {
@@ -23,15 +24,16 @@ async function protect(req, res, next) {
     return res.status(401).json({ message: "Session expired or invalid. Please log in again." });
   }
 
-  const { rows } = await db.query(
-    "SELECT id, name, email, room_no, phone, role, points, created_at FROM users WHERE id = $1",
-    [payload.id]
-  );
-  if (rows.length === 0) {
+  if (!mongoose.isValidObjectId(payload.id)) {
+    return res.status(401).json({ message: "Session expired or invalid. Please log in again." });
+  }
+
+  const user = await User.findById(payload.id).select("name email room_no phone role points created_at");
+  if (!user) {
     return res.status(401).json({ message: "Account no longer exists." });
   }
 
-  req.user = rows[0];
+  req.user = user;
   next();
 }
 

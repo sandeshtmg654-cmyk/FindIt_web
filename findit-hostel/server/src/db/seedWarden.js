@@ -1,21 +1,26 @@
 // Usage: WARDEN_EMAIL=warden@hostel.com WARDEN_PASSWORD=Warden@123 npm run seed:warden
 require("dotenv").config();
 const bcrypt = require("bcryptjs");
-const db = require("../config/db");
+const mongoose = require("mongoose");
+const connectDB = require("../config/db");
+const User = require("../models/User");
 
 async function seed() {
-  const email = process.env.WARDEN_EMAIL || "warden@findit.local";
+  await connectDB();
+  const email = (process.env.WARDEN_EMAIL || "warden@findit.local").toLowerCase();
   const password = process.env.WARDEN_PASSWORD || "Warden@12345";
-  const hash = await bcrypt.hash(password, 10);
 
-  await db.query(
-    `INSERT INTO users (name, email, password_hash, role)
-     VALUES ($1, $2, $3, 'warden')
-     ON CONFLICT (email) DO NOTHING`,
-    ["Hostel Warden", email, hash]
-  );
+  const existing = await User.findOne({ email });
+  if (!existing) {
+    await User.create({
+      name: "Hostel Warden",
+      email,
+      password_hash: await bcrypt.hash(password, 10),
+      role: "warden",
+    });
+  }
   console.log(`Warden account ready: ${email}`);
-  await db.pool.end();
+  await mongoose.disconnect();
 }
 
 seed().catch((err) => {
