@@ -1,0 +1,149 @@
+.posts-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+.posts-page.narrow {
+  max-width: 520px;
+}
+.posts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.filters input,
+.filters select {
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+.filters input {
+  flex: 1;
+  min-width: 180px;
+}
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.post-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+}
+.post-card-urgent {
+  border-left: 5px solid #ef4444;
+}
+.post-card h3 {
+  margin: 8px 0;
+}
+.post-desc {
+  color: #475569;
+  font-size: 14px;
+}
+.post-meta {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  font-size: 13px;
+  color: #475569;
+}
+.post-card-top {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+.badge-lost {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.badge-found {
+  background: #dcfce7;
+  color: #15803d;
+}
+.badge-urgent {
+  background: #ef4444;
+  color: #fff;
+}
+.badge-resolved {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.post-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.btn {
+  display: inline-block;
+  background: #1e3a8a;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-small {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.btn-green {
+  background: #16a34a;
+}
+.btn-red {
+  background: #dc2626;
+}
+.post-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.post-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.post-form input,
+.post-form select,
+.post-form textarea {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.checkbox-row {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+}
+.field-error,
+.form-error {
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 400;
+}
