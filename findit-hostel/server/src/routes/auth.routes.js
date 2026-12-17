@@ -1,19 +1,12 @@
 const router = require("express").Router();
-const rateLimit = require("express-rate-limit");
 const { register, login, logout, me } = require("../controllers/auth.controller");
 const { protect } = require("../middleware/auth");
+const { validateRegister, validateLogin } = require("../middleware/validate");
+const { loginLimiter, registerLimiter } = require("../middleware/rateLimiter");
 
-// Slows down password guessing
-const loginLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 30,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { message: "Too many attempts. Please try again later." },
-});
-
-router.post("/register", register);
-router.post("/login", loginLimiter, login);
+// middleware runs from left to right, then the controller
+router.post("/register", registerLimiter, validateRegister, register);
+router.post("/login", loginLimiter, validateLogin, login);
 router.post("/logout", logout);
 router.get("/me", protect, me);
 
