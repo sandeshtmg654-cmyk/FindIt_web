@@ -11,7 +11,10 @@ export default function Navbar() {
     navigate("/");
   };
 
+  const canPost = user && user.role !== "reception";
+
   return (
+
     <header className="navbar">
       <Link to="/" className="brand">
         <img src={logo} alt="" width="32" height="32" />
@@ -22,7 +25,13 @@ export default function Navbar() {
         {user ? (
           <>
             <NavLink to="/dashboard">Dashboard</NavLink>
+            <NavLink to="/posts" end>All Posts</NavLink>
+            {canPost && <NavLink to="/my-posts">My Posts</NavLink>}
+            {canPost && (
+              <Link to="/posts/new" className="btn btn-light">+ New Post</Link>
+            )}
             <button className="btn btn-light" onClick={handleLogout}>Log out</button>
+
           </>
         ) : (
           <>
