@@ -12,10 +12,10 @@ export default function NotFound() {
           never pinned in the first place.
         </p>
         <div className="hero-actions">
-          <Link to="/" className="btn">
+          <Link to="/" className="btn btn-inline">
             Back to home
           </Link>
-          <Link to="/posts" className="btn btn-ghost">
+          <Link to="/posts" className="btn btn-inline btn-outline">
             Browse the board
           </Link>
         </div>
