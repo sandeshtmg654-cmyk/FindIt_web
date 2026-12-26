@@ -162,6 +162,7 @@
 .photo-label { font-size: 14px; font-weight: 600; color: var(--ink); }
 
 .photo-drop {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -178,7 +179,7 @@
 }
 
 .photo-drop:hover { background: #d8e6f6; }
-.photo-drop input { display: none; }
+.photo-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .photo-drop small { color: var(--muted); font-weight: 400; }
 
 .photo-preview { display: flex; flex-direction: column; gap: 10px; }
