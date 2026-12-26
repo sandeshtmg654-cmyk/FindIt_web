@@ -18,10 +18,10 @@ function setTokenCookie(res, token) {
 }
 
 function publicUser(u) {
-  return { id: u.id, name: u.name, email: u.email, room_no: u.room_no, phone: u.phone, role: u.role, points: u.points, created_at: u.created_at };
+  return { id: u.id, name: u.name, email: u.email, room_no: u.room_no, phone: u.phone, role: u.role, points: u.points, profile_pic: u.profile_pic || "", created_at: u.created_at };
 }
 
-// POST /api/auth/register
+// POST /api/auth/register  (multipart/form-data with a "profile_pic" file)
 async function register(req, res) {
   const { name, email, password, room_no, phone } = req.body || {};
 
@@ -34,12 +34,14 @@ async function register(req, res) {
   const passwordHash = await bcrypt.hash(password, 10);
 
   // Anyone who registers is a hosteller. Wardens are created by the seed script only.
+  // Hostellers must upload a profile picture (checked by validateRegister).
   const user = await User.create({
     name: name.trim(),
     email: cleanEmail,
     password_hash: passwordHash,
     room_no: room_no || undefined,
     phone: phone || undefined,
+    profile_pic: req.file ? `/uploads/avatars/${req.file.filename}` : "",
   });
 
   const token = signToken(user);
