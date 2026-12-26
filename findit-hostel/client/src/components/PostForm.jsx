@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ZONES, CATEGORIES } from "../utils/constants";
 
 const today = () => new Date().toISOString().slice(0, 10);
+const MAX_SIZE = 2 * 1024 * 1024; // 2 MB, same rule as the server
 
 export default function PostForm({ initialValues, onSubmit, submitLabel, isEdit }) {
   const [values, setValues] = useState({
@@ -16,6 +17,31 @@ export default function PostForm({ initialValues, onSubmit, submitLabel, isEdit 
   });
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+
+  // optional photo of the item
+  const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState("");
+
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+
+  const onFile = (e) => {
+    const chosen = e.target.files && e.target.files[0];
+    setErrors((prev) => ({ ...prev, image: "" }));
+    if (!chosen) { setFile(null); setPreview(""); return; }
+    if (!["image/jpeg", "image/png", "image/webp"].includes(chosen.type)) {
+      return setErrors((prev) => ({ ...prev, image: "Photo must be a JPG, PNG or WEBP image." }));
+    }
+    if (chosen.size > MAX_SIZE) {
+      return setErrors((prev) => ({ ...prev, image: "Photo must be 2 MB or smaller." }));
+    }
+    setFile(chosen);
+    setPreview(URL.createObjectURL(chosen));
+  };
+
+  const removeFile = () => {
+    setFile(null);
+    setPreview("");
+  };
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -44,7 +70,7 @@ export default function PostForm({ initialValues, onSubmit, submitLabel, isEdit 
     if (Object.keys(found).length > 0) return;
 
     setSubmitting(true);
-    await onSubmit({ ...values, title: values.title.trim() });
+    await onSubmit({ ...values, title: values.title.trim(), image_file: file });
     setSubmitting(false);
   };
 
@@ -114,6 +140,32 @@ export default function PostForm({ initialValues, onSubmit, submitLabel, isEdit 
         <input type="checkbox" name="is_urgent" checked={values.is_urgent} onChange={handleChange} />
         Urgent (room key, ID, laptop, ATM card)
       </label>
+
+      {/* optional photo of the item */}
+      <div className="photo-field">
+        <span className="photo-label">Photo of the item (optional)</span>
+        {preview || initialValues?.image ? (
+          <div className="photo-preview">
+            <img src={preview || initialValues.image} alt="Item" />
+            <div className="photo-preview-actions">
+              {!preview && (
+                <label className="btn btn-small btn-navy btn-inline-label">
+                  Replace
+                  <input type="file" accept="image/jpeg,image/png,image/webp" onChange={onFile} hidden />
+                </label>
+              )}
+              {preview && <button type="button" className="btn btn-small btn-red btn-inline-label" onClick={removeFile}>Remove</button>}
+            </div>
+          </div>
+        ) : (
+          <label className="photo-drop">
+            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={onFile} />
+            <span>+ Choose a photo</span>
+            <small className="muted">JPG, PNG or WEBP, up to 2 MB</small>
+          </label>
+        )}
+        {errors.image && <span className="field-error">{errors.image}</span>}
+      </div>
 
       <button type="submit" className="btn" disabled={submitting}>
         {submitting ? "Saving..." : submitLabel}
