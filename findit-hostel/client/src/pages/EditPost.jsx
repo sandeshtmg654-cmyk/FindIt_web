@@ -26,11 +26,19 @@ export default function EditPost() {
   const handleSubmit = async (values) => {
     setError("");
     try {
-      await updatePost(id, values);
+      const { image_file, ...rest } = values;
+      if (image_file) {
+        // multipart/form-data so the new photo travels with the fields
+        const data = new FormData();
+        Object.entries(rest).forEach(([key, value]) => data.append(key, value));
+        data.append("image", image_file);
+        await updatePost(id, data);
+      } else {
+        await updatePost(id, rest);
+      }
       navigate("/my-posts");
     } catch (err) {
       setError(getErrorMessage(err));
-
     }
   };
 
@@ -46,6 +54,7 @@ export default function EditPost() {
     zone: post.zone,
     is_urgent: post.is_urgent,
     event_date: post.event_date.slice(0, 10),
+    image: post.image || "",
   };
 
   return (
