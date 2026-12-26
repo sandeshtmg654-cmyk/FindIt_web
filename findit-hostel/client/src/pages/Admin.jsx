@@ -6,7 +6,7 @@ import {
   deleteUserById,
 } from "../services/userService.js";
 import getErrorMessage from "../utils/getErrorMessage.js";
-import { formatDateTime } from "../utils/formatDate.js";
+import { formatDate } from "../utils/formatDate.js";
 
 const ROLES = ["hosteller", "warden", "reception"];
 const MAX_SIZE = 2 * 1024 * 1024;
@@ -179,7 +179,7 @@ export default function Admin() {
                     <td><span className={`badge badge-${u.role}`}>{u.role}</span></td>
                     <td>{u.room_no || "-"}</td>
                     <td>{u.points}</td>
-                    <td>{formatDateTime(u.created_at)}</td>
+                    <td>{formatDate(u.created_at)}</td>
                     <td className="cell-actions">
                       <button className="btn btn-small btn-navy" onClick={() => openEdit(u)}>Edit</button>
                       <button className="btn btn-small btn-red" onClick={() => remove(u)}>Delete</button>
