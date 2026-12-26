@@ -5,6 +5,7 @@ import { getPosts, deletePost } from "../services/postService";
 import getErrorMessage from "../utils/getErrorMessage";
 import { ZONES, CATEGORIES } from "../utils/constants";
 import PostCard from "../components/PostCard";
+import emptyArt from "../assets/empty-state.svg";
 import "../styles/posts.css";
 
 export default function Posts() {
@@ -102,7 +103,22 @@ export default function Posts() {
 
       {error && <p className="form-error">{error}</p>}
       {loading && <p>Loading posts...</p>}
-      {!loading && posts.length === 0 && <p>No posts found.</p>}
+      {!loading && posts.length === 0 && (
+        <div className="empty-state">
+          <img src={emptyArt} alt="" />
+          <div>
+            <h3>Nothing pinned here yet</h3>
+            <p className="muted">
+              {filters.q || filters.type || filters.zone || filters.category || filters.status
+                ? "No post matches your filters. Try a wider search."
+                : "Be the first to report a lost or found item in the hostel."}
+            </p>
+            {canCreate && (
+              <Link to="/posts/new" className="btn btn-inline">+ Create a post</Link>
+            )}
+          </div>
+        </div>
+      )}
 
       <div className="post-grid">
         {posts.map((post) => (
