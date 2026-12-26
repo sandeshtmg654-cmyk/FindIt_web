@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Warden returning a lost wallet to a student at the hostel desk">
+  <defs>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9f4e9"/>
+      <stop offset="1" stop-color="#efe6d3"/>
+    </linearGradient>
+    <filter id="s2" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#1f4e79" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#room)"/>
+  <rect y="440" width="960" height="100" fill="#e5d9c2"/>
+  <rect y="434" width="960" height="8" fill="#d5c6a8"/>
+
+  <!-- wall clock -->
+  <g transform="translate(120,90)">
+    <circle r="46" fill="#fffdf8" stroke="#1f4e79" stroke-width="7"/>
+    <line x1="0" y1="0" x2="0" y2="-28" stroke="#1f4e79" stroke-width="6" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="20" y2="10" stroke="#d9480f" stroke-width="6" stroke-linecap="round"/>
+    <circle r="5" fill="#d9480f"/>
+  </g>
+
+  <!-- wall sign: LOST AND FOUND -->
+  <g filter="url(#s2)">
+    <rect x="620" y="70" width="260" height="86" rx="10" fill="#1f4e79"/>
+    <rect x="634" y="84" width="232" height="58" rx="6" fill="#f9f4e9"/>
+    <text x="750" y="112" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#1f4e79">LOST &amp; FOUND</text>
+    <text x="750" y="134" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#d9480f">Warden desk</text>
+  </g>
+
+  <!-- shelf with returned items -->
+  <g transform="translate(60,250)">
+    <rect x="0" y="0" width="180" height="12" rx="6" fill="#c98c47"/>
+    <!-- radio -->
+    <rect x="18" y="-52" width="66" height="52" rx="8" fill="#d9480f"/>
+    <circle cx="40" cy="-26" r="12" fill="#f9f4e9"/>
+    <rect x="58" y="-40" width="20" height="8" rx="4" fill="#f9f4e9"/>
+    <rect x="58" y="-26" width="20" height="8" rx="4" fill="#f9f4e9"/>
+    <!-- bottle -->
+    <rect x="104" y="-58" width="30" height="58" rx="8" fill="#2f7d5a"/>
+    <rect x="112" y="-70" width="14" height="14" rx="4" fill="#1f4e79"/>
+    <!-- folded shirt -->
+    <path d="M148 -6 L156 -44 L172 -34 L180 -44 L188 -6 Z" fill="#8fb3cf"/>
+    <rect x="146" y="-8" width="44" height="10" rx="4" fill="#6f9cc0"/>
+  </g>
+
+  <!-- desk -->
+  <g filter="url(#s2)">
+    <rect x="300" y="330" width="420" height="26" rx="8" fill="#c98c47"/>
+    <rect x="316" y="356" width="388" height="86" rx="8" fill="#1f4e79"/>
+    <rect x="336" y="374" width="150" height="50" rx="6" fill="#163a5a"/>
+    <rect x="504" y="374" width="180" height="50" rx="6" fill="#163a5a"/>
+    <!-- ledger on desk -->
+    <rect x="336" y="314" width="86" height="18" rx="4" fill="#fffdf8" transform="rotate(-4 379 323)"/>
+    <!-- bell -->
+    <g transform="translate(660,318)">
+      <path d="M-16 12 a16 16 0 0 1 32 0 Z" fill="#d9480f"/>
+      <rect x="-20" y="12" width="40" height="7" rx="3.5" fill="#b93c0d"/>
+      <circle cy="-6" r="4" fill="#b93c0d"/>
+    </g>
+  </g>
+
+  <!-- warden (left, behind desk) -->
+  <g transform="translate(400,200)">
+    <path d="M-46 130 C-46 66 -24 44 0 44 C24 44 46 66 46 130 Z" fill="#1f4e79"/>
+    <circle cy="8" r="34" fill="#e8b98a"/>
+    <path d="M-34 2 a34 34 0 0 1 68 0 l-8 0 a26 26 0 0 0 -52 0 Z" fill="#16324f"/>
+    <!-- arm reaching with wallet -->
+    <path d="M38 78 C74 84 96 96 122 112" fill="none" stroke="#1f4e79" stroke-width="22" stroke-linecap="round"/>
+  </g>
+
+  <!-- wallet in mid handover -->
+  <g transform="translate(540,306) rotate(-8)" filter="url(#s2)">
+    <rect x="-40" y="-24" width="80" height="50" rx="8" fill="#7c4a1e"/>
+    <rect x="-40" y="-6" width="80" height="10" fill="#5f3715"/>
+    <rect x="6" y="0" width="34" height="22" rx="6" fill="#f9f4e9"/>
+    <circle cx="23" cy="11" r="5" fill="#d9480f"/>
+    <rect x="-30" y="-34" width="60" height="14" rx="6" fill="#8f5a28"/>
+  </g>
+
+  <!-- student (right, receiving) -->
+  <g transform="translate(660,196)">
+    <path d="M-48 134 C-48 68 -26 46 0 46 C26 46 48 68 48 134 Z" fill="#2f7d5a"/>
+    <circle cy="10" r="34" fill="#f0c9a0"/>
+    <path d="M-33 4 a33 33 0 0 1 66 0 l-10 0 a24 24 0 0 0 -46 0 Z" fill="#2b2118"/>
+    <!-- arm receiving -->
+    <path d="M-40 82 C-70 90 -88 102 -112 116" fill="none" stroke="#2f7d5a" stroke-width="22" stroke-linecap="round"/>
+    <!-- backpack strap -->
+    <path d="M-18 52 L-30 132" stroke="#1f4e79" stroke-width="10" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- small exchange sparkle -->
+  <g stroke="#d9480f" stroke-width="5" stroke-linecap="round">
+    <line x1="540" y1="252" x2="540" y2="234"/>
+    <line x1="514" y1="264" x2="502" y2="252"/>
+    <line x1="566" y1="264" x2="578" y2="252"/>
+  </g>
+</svg>
