@@ -626,7 +626,7 @@ tbody tr:hover { background: #fbf7ee; }
 
 .profile-avatar { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 .profile-avatar img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--orange); box-shadow: var(--shadow-soft); }
-.profile-avatar .btn { margin-top: 0; }
+.profile-avatar .btn { margin-top: 0; width: auto; padding-inline: 24px; }
 
 .profile-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .profile-facts li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); font-size: 14.5px; }
