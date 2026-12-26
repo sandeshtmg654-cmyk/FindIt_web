@@ -19,7 +19,7 @@
 }
 
 .posts-header h1 { margin: 0; font-size: clamp(24px, 3vw, 32px); }
-.posts-header .btn { margin-top: 0; }
+.posts-header .btn { margin-top: 0; width: auto; padding-inline: 22px; }
 
 /* ------------------------------------------------------------- filters -- */
 .filters {
