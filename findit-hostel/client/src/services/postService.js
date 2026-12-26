@@ -1,36 +1,23 @@
-import axios from "axios";
+import { api } from "./api.js";
 
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
-  withCredentials: true,
-});
+// Every post request in one place. A FormData body (with an optional "image"
+// file) is sent as multipart/form-data, a plain object as JSON.
 
-export const getPosts = async (params = {}) => {
-  const res = await api.get("/posts", { params });
-  return res.data;
+export const getPosts = (params = {}) => {
+  const query = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value) query.set(key, value);
+  });
+  const suffix = query.toString() ? `?${query.toString()}` : "";
+  return api(`/posts${suffix}`);
 };
 
-export const getMyPosts = async () => {
-  const res = await api.get("/posts/mine");
-  return res.data;
-};
+export const getMyPosts = () => api("/posts/mine");
 
-export const getPostById = async (id) => {
-  const res = await api.get(`/posts/${id}`);
-  return res.data;
-};
+export const getPostById = (id) => api(`/posts/${id}`);
 
-export const createPost = async (data) => {
-  const res = await api.post("/posts", data);
-  return res.data;
-};
+export const createPost = (data) => api("/posts", { method: "POST", body: data });
 
-export const updatePost = async (id, data) => {
-  const res = await api.put(`/posts/${id}`, data);
-  return res.data;
-};
+export const updatePost = (id, data) => api(`/posts/${id}`, { method: "PUT", body: data });
 
-export const deletePost = async (id) => {
-  const res = await api.delete(`/posts/${id}`);
-  return res.data;
-};
+export const deletePost = (id) => api(`/posts/${id}`, { method: "DELETE" });
