@@ -12,9 +12,17 @@ export default function CreatePost() {
   const handleSubmit = async (values) => {
     setError("");
     try {
-      await createPost(values);
+      const { image_file, ...rest } = values;
+      if (image_file) {
+        // multipart/form-data so the photo travels with the fields
+        const data = new FormData();
+        Object.entries(rest).forEach(([key, value]) => data.append(key, value));
+        data.append("image", image_file);
+        await createPost(data);
+      } else {
+        await createPost(rest);
+      }
       navigate("/my-posts");
-
     } catch (err) {
       setError(getErrorMessage(err));
     }
