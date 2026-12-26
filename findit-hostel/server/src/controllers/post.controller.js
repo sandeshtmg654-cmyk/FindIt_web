@@ -6,6 +6,9 @@ const EDITABLE_FIELDS = ["type", "title", "description", "category", "zone", "is
 
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+// multipart/form-data sends booleans as "true"/"false" strings
+const asBool = (value) => value === true || value === "true";
+
 const canModify = (post, user) => user.role === "warden" || post.user.equals(user._id);
 
 // Uploaded photos live in /uploads/posts, so deleting a post or replacing a
@@ -22,7 +25,7 @@ async function createPost(req, res) {
     description,
     category,
     zone,
-    is_urgent,
+    is_urgent: asBool(is_urgent),
     event_date,
     image: req.file ? `/uploads/posts/${req.file.filename}` : "",
     user: req.user._id,
@@ -73,6 +76,7 @@ async function updatePost(req, res) {
   for (const field of EDITABLE_FIELDS) {
     if (req.body[field] !== undefined) post[field] = req.body[field];
   }
+  if (req.body.is_urgent !== undefined) post.is_urgent = asBool(req.body.is_urgent);
 
   // A new photo replaces the old one
   if (req.file) {
