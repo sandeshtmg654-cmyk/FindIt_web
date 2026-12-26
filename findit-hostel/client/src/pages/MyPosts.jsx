@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { getMyPosts, deletePost, updatePost } from "../services/postService";
 import getErrorMessage from "../utils/getErrorMessage";
 import PostCard from "../components/PostCard";
+import emptyArt from "../assets/empty-state.svg";
 import "../styles/posts.css";
 
 export default function MyPosts() {
@@ -57,7 +58,16 @@ export default function MyPosts() {
 
       {error && <p className="form-error">{error}</p>}
       {loading && <p>Loading...</p>}
-      {!loading && posts.length === 0 && <p>You have not posted anything yet.</p>}
+      {!loading && posts.length === 0 && (
+        <div className="empty-state">
+          <img src={emptyArt} alt="" />
+          <div>
+            <h3>Your board is empty</h3>
+            <p className="muted">You have not posted anything yet. Report a lost or found item and the whole hostel can help.</p>
+            <Link to="/posts/new" className="btn btn-inline">+ Create your first post</Link>
+          </div>
+        </div>
+      )}
 
       <div className="post-grid">
         {posts.map((post) => (
