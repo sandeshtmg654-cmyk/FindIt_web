@@ -10,6 +10,9 @@ const userSchema = new mongoose.Schema(
     phone: { type: String, trim: true, maxlength: 15 },
     role: { type: String, enum: ["hosteller", "warden", "reception"], default: "hosteller" },
     points: { type: Number, default: 0 },
+    // Public path such as /uploads/avatars/1700000-123.jpg
+    // Mandatory for hostellers (checked in validation), optional for wardens/admins
+    profile_pic: { type: String, trim: true, default: "" },
   },
   { timestamps: { createdAt: "created_at", updatedAt: "updated_at" } }
 );

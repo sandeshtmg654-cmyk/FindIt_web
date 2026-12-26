@@ -23,6 +23,8 @@ const postSchema = new mongoose.Schema(
     is_urgent: { type: Boolean, default: false },
     status: { type: String, enum: ["posted", "resolved"], default: "posted" },
     event_date: { type: Date, default: Date.now },
+    // Optional photo of the item, public path such as /uploads/posts/1700000-456.jpg
+    image: { type: String, trim: true, default: "" },
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
   },
   { timestamps: { createdAt: "created_at", updatedAt: "updated_at" } }

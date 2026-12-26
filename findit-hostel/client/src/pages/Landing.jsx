@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
+import hero from "../assets/hero.svg";
 
 const steps = [
-  { n: 1, title: "Post", text: "Report a Lost or Found item with a photo and your hostel zone." },
+  { n: 1, title: "Post", text: "Report a lost or found item with a photo and your hostel zone." },
   { n: 2, title: "Prove", text: "Owners answer a secret question that only the real owner knows." },
-  { n: 3, title: "Match", text: "New Found posts automatically suggest similar Lost posts." },
+  { n: 3, title: "Match", text: "New found posts automatically suggest similar lost posts." },
   { n: 4, title: "Reunite", text: "Get your item back directly or through the warden desk." },
 ];
 
@@ -24,29 +25,40 @@ export default function Landing() {
 
   return (
     <>
-      <section className="hero">
-        <h1>Lost something in the hostel?<br /><span>Post, prove, match, reunite.</span></h1>
-        <p>
-          FindIt Hostel helps hostellers get back their IDs, wallets, keys and earphones.
-          No more shouting in the corridor or buried WhatsApp posts.
-        </p>
-        <div className="hero-actions">
-          {user ? (
-            <Link to="/dashboard" className="btn btn-inline">Go to dashboard</Link>
-          ) : (
-            <>
-              <Link to="/register" className="btn btn-inline">Get started</Link>
-              <Link to="/login" className="btn btn-inline btn-outline">Log in</Link>
-            </>
-          )}
+      {/* two-column hero: the words on the left, the notice board on the right */}
+      <section className="hero-split">
+        <div className="hero-copy">
+          <span className="kicker">Lost &amp; found, hostel edition</span>
+          <h1>Lost something in the hostel?</h1>
+          <p className="hero-tagline">
+            Post it, prove it, match it, reunite. No more shouting down the corridor
+            or digging through buried WhatsApp messages.
+          </p>
+          <div className="hero-actions">
+            {user ? (
+              <Link to="/dashboard" className="btn btn-inline">Go to dashboard</Link>
+            ) : (
+              <>
+                <Link to="/register" className="btn btn-inline">Get started free</Link>
+                <Link to="/login" className="btn btn-inline btn-outline">Log in</Link>
+              </>
+            )}
+            <Link to="/about" className="btn btn-inline btn-plain">How it works &rarr;</Link>
+          </div>
+          <ul className="hero-stats">
+            <li><strong>9</strong><span>hostel zones</span></li>
+            <li><strong>24h</strong><span>warden desk</span></li>
+            <li><strong>0</strong><span>rupees involved</span></li>
+          </ul>
         </div>
+        <img className="hero-art" src={hero} alt="A hostel notice board covered with lost and found notes" />
       </section>
 
       <section>
         <h2 className="section-title">How it works</h2>
         <div className="grid grid-4">
           {steps.map((s) => (
-            <div className="tile" key={s.n}>
+            <div className="tile tile-step" key={s.n}>
               <span className="step">{s.n}</span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
@@ -77,6 +89,7 @@ export default function Landing() {
       {!user && (
         <section className="cta">
           <h2>Ready to find your things?</h2>
+          <p>One account, one photo, and your items start finding their way home.</p>
           <Link to="/register" className="btn btn-inline">Create a free account</Link>
         </section>
       )}

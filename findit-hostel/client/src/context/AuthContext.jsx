@@ -21,9 +21,11 @@ export function AuthProvider({ children }) {
     await logoutUser();
     setUser(null);
   };
+  // Called after a profile update so navbar and dashboard show the new data
+  const updateUser = (newUser) => setUser((prev) => ({ ...prev, ...newUser }));
 
   return (
-    <AuthContext.Provider value={{ user, loading, register, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, register, login, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

@@ -28,7 +28,7 @@ async function protect(req, res, next) {
     return res.status(401).json({ message: "Session expired or invalid. Please log in again." });
   }
 
-  const user = await User.findById(payload.id).select("name email room_no phone role points created_at");
+  const user = await User.findById(payload.id).select("name email room_no phone role points profile_pic created_at");
   if (!user) {
     return res.status(401).json({ message: "Account no longer exists." });
   }

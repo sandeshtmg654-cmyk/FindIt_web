@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Notice board with a missing poster and a magnifying glass">
+  <defs>
+    <filter id="nf" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1f4e79" flood-opacity="0.16"/>
+    </filter>
+    <pattern id="nfCork" width="26" height="26" patternUnits="userSpaceOnUse">
+      <rect width="26" height="26" fill="#d9a05b"/>
+      <circle cx="7" cy="8" r="2" fill="#b5793a" opacity="0.55"/>
+      <circle cx="19" cy="17" r="1.6" fill="#c0874c" opacity="0.7"/>
+      <circle cx="15" cy="5" r="1.2" fill="#b5793a" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- board -->
+  <g filter="url(#nf)">
+    <rect x="56" y="40" width="368" height="228" rx="14" fill="#1f4e79"/>
+    <rect x="72" y="56" width="336" height="196" rx="8" fill="url(#nfCork)"/>
+  </g>
+
+  <!-- torn poster: the notice that is not there anymore -->
+  <g>
+    <path d="M132 88 l150 0 l0 128 l-24 0 l-12 16 l-14 -16 l-26 0 l-12 14 l-14 -14 l-48 0 Z"
+          fill="#fffdf8" stroke="#e2d6bf" stroke-width="3"/>
+    <!-- faint lines where text used to be -->
+    <g stroke="#d8ccb4" stroke-width="6" stroke-linecap="round" opacity="0.8">
+      <line x1="150" y1="116" x2="248" y2="116"/>
+      <line x1="150" y1="140" x2="264" y2="140"/>
+      <line x1="150" y1="164" x2="228" y2="164"/>
+    </g>
+    <!-- pin holding the corner -->
+    <circle cx="146" cy="102" r="8" fill="#d9480f" stroke="#b93c0d" stroke-width="3"/>
+    <circle cx="143.5" cy="99.5" r="2.6" fill="#f9f4e9" opacity="0.85"/>
+  </g>
+
+  <!-- 404 scribbled on the board -->
+  <g transform="rotate(-6 330 176)">
+    <text x="330" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="76" font-weight="700" fill="#1f4e79" opacity="0.92">404</text>
+  </g>
+
+  <!-- magnifying glass hunting for the page -->
+  <g transform="rotate(-18 356 274)">
+    <circle cx="356" cy="264" r="48" fill="#eaf4fb" fill-opacity="0.85" stroke="#1f4e79" stroke-width="11"/>
+    <line x1="390" y1="298" x2="430" y2="338" stroke="#d9480f" stroke-width="16" stroke-linecap="round"/>
+    <path d="M338 246 a24 24 0 0 1 21 -13" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- scattered push pins -->
+  <g>
+    <circle cx="104" cy="226" r="7" fill="#2f9e44" stroke="#227a34" stroke-width="2.5"/>
+    <circle cx="392" cy="92" r="7" fill="#f59f00" stroke="#c47f00" stroke-width="2.5"/>
+  </g>
+</svg>
